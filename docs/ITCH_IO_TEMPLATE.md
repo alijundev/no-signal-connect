@@ -1,11 +1,9 @@
 # Template Halaman itch.io — No Signal, Connect!
 
-Salin bagian di bawah garis pemisah ke kolom **Description** di halaman itch.io kamu (ganti bagian `[PLACEHOLDER]`).
-
 ---
 
 ```markdown
-Team ID [TEAM ID] · [NAMA TIM] · [NAMA INSTITUSI]
+Team ID 222 · Kasih saran nama tim, nyeleneh bole · Universitas Halu Oleo
 
 # No Signal, Connect!
 
@@ -66,9 +64,9 @@ Satu-satunya cara mereka untuk bisa **pulang bersama** adalah saling membantu li
 ## Kredit & Atribusi Aset
 
 **Tim Pengembang:**
-- **[NAMA ANGGOTA 1]** — [Peran]
-- **[NAMA ANGGOTA 2]** — [Peran]
-- **[NAMA ANGGOTA 3]** — [Peran]
+- **Fikar & Alijun** — Game Programmer
+- **Yudi** — Game Designer & Project Manager (PM)
+- **Eky & Nay** — 2D/3D Artist, Narrative & Sound Designer
 
 **Engine & Font:**
 - **Godot Engine 4.7** (MIT License)
