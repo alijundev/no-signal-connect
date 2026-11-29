@@ -1,8 +1,16 @@
 extends Control
-## Menu utama. Urutan intro: judul "diketik" -> subtitle -> tombol muncul satu-satu.
-const BUTTON_SIZE := Vector2(150, 30)   # lebar x tinggi tombol (font tetap 16)
-const BUTTON_SPACING := 8              # jarak antar tombol
+## Menu utama: video latar, judul dan tombol di sisi kiri.
+## Urutan intro: judul "diketik" -> subtitle -> tombol muncul satu-satu.
 
+const VIDEO_PATH := "res://assets/video/menu_bg.ogv"
+const BUTTON_SIZE := Vector2(250, 30)   # lebar x tinggi tombol (font tetap 16)
+const BUTTON_SPACING := 8               # jarak antar tombol
+const LEFT_MARGIN := 40.0               # jarak konten dari tepi kiri
+const CONTENT_WIDTH := 340.0            # lebar kolom kiri
+const TITLE_HEIGHT := 92.0              # tinggi area judul (dua baris)
+
+@onready var content: VBoxContainer = $Content
+@onready var menu: VBoxContainer = $Content/Menu
 @onready var title: PixelTitle = $Content/Title
 @onready var subtitle: Label = $Content/Subtitle
 @onready var version_label: Label = $Footer/Version
@@ -16,12 +24,11 @@ var _buttons: Array[RetroButton] = []
 
 
 func _ready() -> void:
-	Game.play_music(Game.MUSIC_MENU)
 	_buttons = [play_button, settings_button, feedback_button, credits_button, exit_button]
-	for b in _buttons:
-		b.custom_minimum_size = BUTTON_SIZE
-	$Content/Menu.add_theme_constant_override("separation", BUTTON_SPACING)
 	version_label.text = "V%s" % ProjectSettings.get_setting("application/config/version", "0.1.0")
+
+	_build_video_background()
+	_layout_left()
 
 	play_button.pressed.connect(_on_play_pressed)
 	settings_button.pressed.connect(Game.go_to.bind(Game.SCENE_SETTINGS))
@@ -29,9 +36,71 @@ func _ready() -> void:
 	credits_button.pressed.connect(Game.go_to.bind(Game.SCENE_CREDITS))
 	exit_button.pressed.connect(Game.quit_game)
 
+	Game.play_music(Game.MUSIC_MENU)
 	_play_intro()
 
 
+func _on_play_pressed() -> void:
+	GameBridge.current_stage = 0
+	GameBridge.is_signal_active = false
+	Game.go_to(Game.SCENE_INTRO)
+
+
+# ------------------------
+# VIDEO LATAR
+# ------------------------
+func _build_video_background() -> void:
+	var layers: Array[Control] = []
+
+	var video: VideoStreamPlayer = null
+	if ResourceLoader.exists(VIDEO_PATH):
+		video = VideoStreamPlayer.new()
+		video.stream = load(VIDEO_PATH)
+		video.expand = true
+		video.loop = true
+		video.volume_db = -80.0   # video dibisukan, musik diputar oleh Game
+		video.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layers.append(video)
+	else:
+		push_warning("Video menu tidak ditemukan: " + VIDEO_PATH)
+
+
+	# Taruh di paling belakang (di bawah Content dan Footer)
+	for i in layers.size():
+		add_child(layers[i])
+		move_child(layers[i], i)
+		layers[i].set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if video:
+		video.play()
+
+
+# ------------------------
+# TATA LETAK KIRI
+# ------------------------
+func _layout_left() -> void:
+	content.set_anchors_and_offsets_preset(Control.PRESET_LEFT_WIDE)
+	content.offset_left = LEFT_MARGIN
+	content.offset_right = LEFT_MARGIN + CONTENT_WIDTH
+	content.offset_top = 0.0
+	content.offset_bottom = 0.0
+
+	menu.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	menu.add_theme_constant_override("separation", BUTTON_SPACING)
+	for b in _buttons:
+		b.custom_minimum_size = BUTTON_SIZE
+
+	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+
+	title.text = "NO SIGNAL,\nCONNECT!"
+	title.second_part = "CONNECT"
+	title.align_left = true
+	title.font_size = 32
+	title.custom_minimum_size = Vector2(0, TITLE_HEIGHT)
+
+
+# ------------------------
+# ANIMASI INTRO MENU
+# ------------------------
 func _play_intro() -> void:
 	title.visible_chars = 0
 	subtitle.modulate.a = 0.0
@@ -65,7 +134,3 @@ func _finish_intro() -> void:
 	blink.tween_interval(0.9)
 	blink.tween_property(subtitle, "modulate:a", 0.25, 0.0)
 	blink.tween_interval(0.5)
-
-func _on_play_pressed() -> void:
-	GameBridge.reset_state()
-	Game.go_to(Game.SCENE_INTRO)

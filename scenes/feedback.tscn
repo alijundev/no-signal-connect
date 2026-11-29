@@ -1,11 +1,11 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://bgewaw3ip1l8x"]
 
-[ext_resource type="Script" path="res://scripts/screens/feedback.gd" id="1_fb"]
+[ext_resource type="Script" uid="uid://c0hrhnj120hyt" path="res://scripts/screens/feedback.gd" id="1_fb"]
 [ext_resource type="PackedScene" path="res://scenes/components/background.tscn" id="2_bg"]
-[ext_resource type="Script" path="res://scripts/ui/retro_menu.gd" id="3_menu"]
-[ext_resource type="Script" path="res://scripts/ui/retro_button.gd" id="4_btn"]
+[ext_resource type="Script" uid="uid://cbhwudwagpeym" path="res://scripts/ui/retro_menu.gd" id="3_menu"]
+[ext_resource type="Script" uid="uid://bqspgtnijlaq" path="res://scripts/ui/retro_button.gd" id="4_btn"]
 
-[node name="Feedback" type="Control"]
+[node name="Feedback" type="Control" unique_id=1647094095]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,9 +14,11 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fb")
 
-[node name="Background" parent="." instance=ExtResource("2_bg")]
+[node name="Background" parent="." unique_id=1233199868 instance=ExtResource("2_bg")]
+layout_mode = 0
+anchors_preset = 0
 
-[node name="Content" type="VBoxContainer" parent="."]
+[node name="Content" type="VBoxContainer" parent="." unique_id=1200518023]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,36 +28,36 @@ grow_vertical = 2
 theme_override_constants/separation = 0
 alignment = 1
 
-[node name="Header" type="Label" parent="Content"]
+[node name="Header" type="Label" parent="Content" unique_id=2039325452]
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
 text = "FEEDBACK"
 horizontal_alignment = 1
 
-[node name="Gap" type="Control" parent="Content"]
+[node name="Gap" type="Control" parent="Content" unique_id=1548987533]
 custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Prompt" type="Label" parent="Content"]
+[node name="Prompt" type="Label" parent="Content" unique_id=626272696]
 layout_mode = 2
 theme_type_variation = &"SectionLabel"
 text = "TELL US WHAT YOU THINK"
 horizontal_alignment = 1
 
-[node name="Gap2" type="Control" parent="Content"]
+[node name="Gap2" type="Control" parent="Content" unique_id=739116308]
 custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Input" type="TextEdit" parent="Content"]
+[node name="Input" type="TextEdit" parent="Content" unique_id=718127546]
 custom_minimum_size = Vector2(420, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 placeholder_text = "TYPE YOUR FEEDBACK HERE..."
 wrap_mode = 1
 
-[node name="Status" type="Label" parent="Content"]
+[node name="Status" type="Label" parent="Content" unique_id=1152844101]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 theme_type_variation = &"HintLabel"
@@ -63,19 +65,19 @@ text = " "
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Menu" type="VBoxContainer" parent="Content"]
+[node name="Menu" type="VBoxContainer" parent="Content" unique_id=1211872120]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 4
 script = ExtResource("3_menu")
 
-[node name="SendButton" type="Button" parent="Content/Menu"]
+[node name="SendButton" type="Button" parent="Content/Menu" unique_id=556742311]
 custom_minimum_size = Vector2(192, 24)
 layout_mode = 2
 text = "SEND"
 script = ExtResource("4_btn")
 
-[node name="BackButton" type="Button" parent="Content/Menu"]
+[node name="BackButton" type="Button" parent="Content/Menu" unique_id=972455009]
 custom_minimum_size = Vector2(192, 24)
 layout_mode = 2
 text = "BACK"
