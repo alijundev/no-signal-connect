@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bxjpmmwnqq1a7" path="res://assets/Maps/TilesetMaps2.png" id="1_64mkd"]
 [ext_resource type="PackedScene" uid="uid://bk63nen2jorw" path="res://mechanics/signal_tower/signal_tower.tscn" id="2_wgb22"]
 [ext_resource type="Script" uid="uid://e6cpnmi4uwp8" path="res://components/hitbox_component.gd" id="3_hitbox"]
-[ext_resource type="PackedScene" path="res://mechanics/random_chest/random_chest.tscn" id="4_chest"]
-[ext_resource type="Script" path="res://scripts/ui/world_hint.gd" id="5_hint"]
+[ext_resource type="PackedScene" uid="uid://mpx7bqsp2x3p" path="res://mechanics/random_chest/random_chest.tscn" id="4_chest"]
+[ext_resource type="Script" uid="uid://bsctnbk3oa6wg" path="res://scripts/ui/world_hint.gd" id="5_hint"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bsltl"]
 size = Vector2(1276.5, 51)
@@ -214,7 +214,7 @@ position = Vector2(640, 340)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=439055816]
-position = Vector2(-1.75, 148.5)
+position = Vector2(-1.75, 171.005)
 shape = SubResource("RectangleShape2D_bsltl")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Floor" unique_id=291574554]
@@ -260,7 +260,7 @@ metadata/_custom_type_script = "uid://e6cpnmi4uwp8"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FallHazard" unique_id=1703090737]
 shape = SubResource("RectangleShape2D_fall")
 
-[node name="TutorialControls" type="PanelContainer" parent="."]
+[node name="TutorialControls" type="PanelContainer" parent="." unique_id=1065811864]
 offset_left = 40.0
 offset_top = 240.0
 offset_right = 310.0
@@ -274,7 +274,7 @@ dismiss_on_actions = PackedStringArray("move_right", "jump")
 require_all_actions = true
 dismiss_delay = 1.2
 
-[node name="TutorialObjective" type="PanelContainer" parent="."]
+[node name="TutorialObjective" type="PanelContainer" parent="." unique_id=570108402]
 offset_left = 860.0
 offset_top = 240.0
 offset_right = 1150.0

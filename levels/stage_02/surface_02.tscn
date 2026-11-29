@@ -3,18 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://b2fyy7rlorhk5" path="res://entities/players/allen/allen.tscn" id="1_0o4od"]
 [ext_resource type="Texture2D" uid="uid://btfi5jfoyoy52" path="res://assets/Maps/City background.png" id="1_3kgyv"]
 [ext_resource type="Texture2D" uid="uid://bxjpmmwnqq1a7" path="res://assets/Maps/TilesetMaps2.png" id="1_64mkd"]
+[ext_resource type="Texture2D" uid="uid://bn7p6btd4rjrk" path="res://assets/Maps/City background sky.png" id="1_sky"]
 [ext_resource type="PackedScene" uid="uid://bk63nen2jorw" path="res://mechanics/signal_tower/signal_tower.tscn" id="2_wgb22"]
 [ext_resource type="Texture2D" uid="uid://bry6x8brxprrw" path="res://assets/Maps/Building Tiles 32x32.png" id="3_4g0nb"]
 [ext_resource type="Texture2D" uid="uid://c70q0tn1v06px" path="res://assets/Maps/Decoration 32x32.png" id="4_7vi4p"]
 [ext_resource type="PackedScene" uid="uid://byshjcn8pmiud" path="res://mechanics/color_memory_puzzle/color_memory_puzzle.tscn" id="4_cmp"]
 [ext_resource type="PackedScene" uid="uid://mpx7bqsp2x3p" path="res://mechanics/random_chest/random_chest.tscn" id="7_chest"]
-[ext_resource type="Script" uid="uid://b6uevgx14m2fk" path="res://components/hurtbox_component.gd" id="8_ppysk"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_u6ylg"]
-load_path = "res://.godot/imported/City background sky.png-7038f92dc4367af75af2bb53f94be1e5.ctex"
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yb46c"]
-load_path = "res://.godot/imported/City background sky.png-7038f92dc4367af75af2bb53f94be1e5.ctex"
+[ext_resource type="Script" uid="uid://e6cpnmi4uwp8" path="res://components/hitbox_component.gd" id="10_i6vr6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vhedg"]
 texture = ExtResource("1_64mkd")
@@ -1808,13 +1803,13 @@ sources/0 = SubResource("TileSetAtlasSource_6qr6w")
 sources/1 = SubResource("TileSetAtlasSource_y25hg")
 sources/2 = SubResource("TileSetAtlasSource_n1yiq")
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bsltl"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tv6e2"]
 size = Vector2(20, 728)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ppysk"]
 size = Vector2(20, 1576)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tv6e2"]
 
 [node name="Surface02" type="Node2D" unique_id=1776761434]
 
@@ -1825,16 +1820,16 @@ repeat_times = 5
 
 [node name="Sprite2D3" type="Sprite2D" parent="bg_city" unique_id=1863147090]
 position = Vector2(512, -314)
-texture = SubResource("CompressedTexture2D_u6ylg")
+texture = ExtResource("1_sky")
 
 [node name="Sprite2D4" type="Sprite2D" parent="bg_city" unique_id=1931928623]
 position = Vector2(512, -657)
-texture = SubResource("CompressedTexture2D_u6ylg")
+texture = ExtResource("1_sky")
 flip_v = true
 
 [node name="Sprite2D2" type="Sprite2D" parent="bg_city" unique_id=2014894058]
 position = Vector2(513, 32)
-texture = SubResource("CompressedTexture2D_yb46c")
+texture = ExtResource("1_sky")
 flip_v = true
 
 [node name="Sprite2D" type="Sprite2D" parent="bg_city" unique_id=1607452168]
@@ -1869,14 +1864,6 @@ position = Vector2(611, 457)
 position = Vector2(2217, -274)
 puzzle_scene = ExtResource("4_cmp")
 
-[node name="DeadZone" type="Area2D" parent="." unique_id=348179900]
-script = ExtResource("8_ppysk")
-metadata/_custom_type_script = "uid://b6uevgx14m2fk"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DeadZone" unique_id=2070611773]
-position = Vector2(631, 719)
-shape = SubResource("WorldBoundaryShape2D_bsltl")
-
 [node name="LeftWall" type="StaticBody2D" parent="." unique_id=1640059542]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=865324683]
@@ -1889,5 +1876,14 @@ position = Vector2(2387, -754)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=850623542]
 position = Vector2(0, 787)
 shape = SubResource("RectangleShape2D_ppysk")
+
+[node name="DeadZone" type="Area2D" parent="." unique_id=404062603]
+script = ExtResource("10_i6vr6")
+damage = 999999.0
+metadata/_custom_type_script = "uid://e6cpnmi4uwp8"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeadZone" unique_id=1752736026]
+position = Vector2(626, 721)
+shape = SubResource("WorldBoundaryShape2D_tv6e2")
 
 [editable path="Allen"]

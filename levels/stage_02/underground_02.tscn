@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bxjpmmwnqq1a7" path="res://assets/Maps/TilesetMaps2.png" id="5_yhj6h"]
 [ext_resource type="PackedScene" uid="uid://mpx7bqsp2x3p" path="res://mechanics/random_chest/random_chest.tscn" id="6_qf0cr"]
 [ext_resource type="PackedScene" path="res://entities/enemies/drone/drone.tscn" id="7_drone"]
-[ext_resource type="Script" uid="uid://b6uevgx14m2fk" path="res://components/hurtbox_component.gd" id="7_xt7hw"]
+[ext_resource type="Script" uid="uid://e6cpnmi4uwp8" path="res://components/hitbox_component.gd" id="7_qf0cr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u275u"]
 texture = ExtResource("5_yhj6h")
@@ -412,8 +412,7 @@ size = Vector2(40, 1000)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ir087"]
 size = Vector2(40, 1000)
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tv6e2"]
-distance = -1.0
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bsltl"]
 
 [node name="Underground02" type="Node2D" unique_id=1661111439]
 
@@ -473,13 +472,13 @@ drop_chance = 0.6
 shield_weight = 100.0
 damage_boost_weight = 100.0
 
-[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1610647630]
-position = Vector2(606, 1032)
-script = ExtResource("7_xt7hw")
-metadata/_custom_type_script = "uid://b6uevgx14m2fk"
+[node name="DeadZone" type="Area2D" parent="." unique_id=249788892]
+script = ExtResource("7_qf0cr")
+damage = 99999.0
+metadata/_custom_type_script = "uid://e6cpnmi4uwp8"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=786370463]
-position = Vector2(544, -82)
-shape = SubResource("WorldBoundaryShape2D_tv6e2")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeadZone" unique_id=1436968647]
+position = Vector2(989, 900)
+shape = SubResource("WorldBoundaryShape2D_bsltl")
 
 [editable path="luna"]
