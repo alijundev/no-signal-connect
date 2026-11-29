@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dseg84uno3xcw"
-path="res://.godot/imported/Tower.png-6d53e2bf2e67d0a6128572c8c1d77e85.ctex"
+uid="uid://dysado7qef12x"
+path="res://.godot/imported/chest_open and close.png-ce502639f29f34eaf123b7386425c78b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Maps/Tower.png"
-dest_files=["res://.godot/imported/Tower.png-6d53e2bf2e67d0a6128572c8c1d77e85.ctex"]
+source_file="res://assets/UI/chest_open and close.png"
+dest_files=["res://.godot/imported/chest_open and close.png-ce502639f29f34eaf123b7386425c78b.ctex"]
 
 [params]
 
