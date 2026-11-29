@@ -28,6 +28,7 @@ extends CharacterBody2D
 @onready var animated_sprite: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
 
 var can_move: bool = true
+var preserve_air_momentum: bool = false
 var jump_count: int = 0
 var facing: int = 1  # 1 = kanan, -1 = kiri
 var is_sprinting: bool = false
@@ -109,7 +110,8 @@ func _physics_process(delta: float) -> void:
 
 	# Berhenti kalau bukan layar ini atau tidak boleh bergerak
 	if GameBridge.active_screen != assigned_screen or not can_move:
-		velocity.x = 0.0
+		if is_on_floor() or not preserve_air_momentum:
+			velocity.x = 0.0
 		is_sprinting = false
 		move_and_slide()
 		process_animation()
