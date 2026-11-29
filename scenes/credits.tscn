@@ -52,10 +52,13 @@ horizontal_alignment = 1
 [node name="BodyTeam" type="Label" parent="Content" unique_id=403165416]
 layout_mode = 2
 theme_type_variation = &"BodyLabel"
-text = "GAME PROGRAMMER: FIKAR, ALIJUN
-GAME DESIGNER & PM: YUDI
-2D/3D ARTIST: EKY, NAY
-NARRATIVE & SOUND DESIGNER: EKY, NAY"
+text = "TEAM MEMBER
+Wahyudi: Project Manager, Game Designer
+Sulfikar Alijun: Game Programmer
+Zulfikar Aslam Said: Game Programmer
+Naylah Basyirah B. Siduppa: 2D Artist, Sound Designer
+Sri Rezky amelia: 2D Artist, Sound Designer
+"
 horizontal_alignment = 1
 
 [node name="Gap2" type="Control" parent="Content" unique_id=968151383]
@@ -66,16 +69,47 @@ mouse_filter = 2
 [node name="SectionAssets" type="Label" parent="Content" unique_id=2123934606]
 layout_mode = 2
 theme_type_variation = &"SectionLabel"
-text = "THIRD-PARTY ASSETS & AUDIO"
+text = "ASSETS & AUDIO"
 horizontal_alignment = 1
 
 [node name="BodyAssets" type="Label" parent="Content" unique_id=516313264]
 layout_mode = 2
 theme_type_variation = &"BodyLabel"
-text = "VFX SPRITES (LIGHTNING & WARP): [CANTUMKAN SUMBER / LISENSI]
-TILESET & CHARACTER SPRITES: [BUATAN TIM / CANTUMKAN SUMBER]
-BGM & GAMEPLAY SFX: [CANTUMKAN SUMBER / LISENSI]
-MEME CHEST SFX (CIHUY / CAT LAUGH): MYINSTANTS"
+text = "ASSETS
+Character Design
+- Allen character sprites are original pixel art drawn by Naylah Basyirah B. Siduppa
+- Luna character sprites are original pixel art drawn by Sri Rezky Amalia 
+
+Robot Design
+Robot sprites are original pixel art drawn by Sri Rezky Amalia
+
+Laptop design
+Laptop sprites are original pixel art drawn by Sri Rezky Amalia and Naylah Basyirah B. Siduppa
+
+Maps
+All map assets are from itch.io.
+- Free - Action Pack - CITY, Anokolisa
+- Free Pixel Art Sidescroller Asset Pack 32x32 - City, GandalfHardcore
+
+Effects
+- Super Pixel Effects Gigapack, unTied Games
+
+BACKGROUND MUSIC (BGM)
+Background Musics are from Pixabay and Mixkit
+- 026491 Pixel Song 8, freesound_community
+- Chase 8-Bit, freesound_community
+- Game level music, Mixkit
+
+SOUND EFFECTS (SFX)
+All sound effects are from Pixabay
+- Cartoon Jump, freesound_community
+- Pixel Jump, Lumora_Studios
+- 8-Bit Explosion 3, u_b32baquv5u
+- 8 bit Laser, R0T0R
+- 8-bit snow footsteps 1, Abdalrahman_bm
+- 8-Bit Game Over, Chisper
+- 8-bit Level win, KRNBEATZ
+"
 horizontal_alignment = 1
 
 [node name="Gap3" type="Control" parent="Content" unique_id=1884588752]
