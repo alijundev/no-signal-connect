@@ -432,6 +432,7 @@ metadata/_edit_group_ = true
 
 [node name="Camera2D" parent="luna" index="0" unique_id=1810605396]
 enabled = true
+zoom = Vector2(2, 2)
 limit_left = 0
 limit_top = 312
 limit_right = 2047
