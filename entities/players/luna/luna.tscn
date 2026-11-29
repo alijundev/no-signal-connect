@@ -263,6 +263,9 @@ animations = [{
 "speed": 7.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bsltl"]
+size = Vector2(116, 110)
+
 [node name="Luna" unique_id=486721168 instance=ExtResource("1_2tl0e")]
 script = ExtResource("2_2gfy3")
 assigned_screen = 1
@@ -270,16 +273,19 @@ step_sound = ExtResource("3_4w012")
 step_volume_db = -5.0
 jump_sound = ExtResource("3_1dnl0")
 
-[node name="ColorRect" parent="." index="2"]
-visible = false
+[node name="ColorRect" parent="." index="1" unique_id=622987556]
 color = Color(1, 0.49803922, 1, 1)
 
-[node name="LaptopTerminal" parent="." index="6" unique_id=633853316 instance=ExtResource("3_s53pv")]
+[node name="LaptopTerminal" parent="." index="5" unique_id=633853316 instance=ExtResource("3_s53pv")]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="7" unique_id=592131542]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="6" unique_id=592131542]
 texture_filter = 1
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_2tl0e")
 animation = &"walk_right"
 frame = 1
 frame_progress = 0.70735186
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="7" unique_id=438964384]
+position = Vector2(23, -8)
+shape = SubResource("RectangleShape2D_bsltl")

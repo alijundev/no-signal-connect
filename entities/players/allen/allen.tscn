@@ -8,10 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://hiwcce3wukww" path="res://assets/Character/Engineer(Allen)/walk_fix.png" id="4_dcbcy"]
 [ext_resource type="Texture2D" uid="uid://brtj73gadxrs5" path="res://assets/Character/Engineer(Allen)/KnockOut_fix.png" id="5_ko"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ko"]
-atlas = ExtResource("5_ko")
-region = Rect2(0, 0, 62, 62)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_3eswm"]
 atlas = ExtResource("2_p0ka2")
 region = Rect2(64, 0, 64, 64)
@@ -75,6 +71,10 @@ region = Rect2(256, 64, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ky5h4"]
 atlas = ExtResource("3_6vgck")
 region = Rect2(320, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ko"]
+atlas = ExtResource("5_ko")
+region = Rect2(0, 0, 62, 62)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p3b16"]
 atlas = ExtResource("4_dcbcy")
@@ -196,6 +196,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_ko")
+}],
+"loop": 0,
+"name": &"ko",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_p3b16")
 }, {
 "duration": 1.0,
@@ -239,33 +247,32 @@ animations = [{
 "loop": 1,
 "name": &"walk_right",
 "speed": 7.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ko")
-}],
-"loop": false,
-"name": &"ko",
-"speed": 5.0
 }]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bsltl"]
+size = Vector2(75, 105)
 
 [node name="Allen" unique_id=1748100683 instance=ExtResource("1_1hfh5")]
 step_sound = ExtResource("2_dcbcy")
 step_volume_db = -5.0
 jump_sound = ExtResource("2_6vgck")
 
-[node name="ColorRect" parent="." index="2"]
+[node name="ColorRect" parent="." index="1" unique_id=622987556]
 visible = false
 texture_filter = 1
 color = Color(0.11222548, 0.3556901, 0.7626215, 1)
 
-[node name="CollisionShape2D" parent="HurtboxComponent" index="0"]
+[node name="CollisionShape2D" parent="HurtboxComponent" parent_id_path=PackedInt32Array(1601858738) index="0" unique_id=824927406]
 position = Vector2(3.5, 12)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="6" unique_id=80757941]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="5" unique_id=80757941]
 texture_filter = 1
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_r20ol")
 animation = &"jump_right"
 autoplay = "idle_right"
 frame_progress = 0.38136676
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="6" unique_id=142512905]
+position = Vector2(4.5, -4.5)
+shape = SubResource("RectangleShape2D_bsltl")
