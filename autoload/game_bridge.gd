@@ -29,6 +29,12 @@ func reset_state() -> void:
 	is_game_over = false
 	active_screen = Screen.TOP
 
+## Seperti reset_state(), tapi tetap di stage saat ini (untuk retry setelah game over).
+func reset_current_stage() -> void:
+	is_signal_active = false
+	is_game_over = false
+	active_screen = Screen.TOP
+
 func trigger_game_over() -> void:
 	if is_game_over:
 		return

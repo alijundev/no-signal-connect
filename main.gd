@@ -46,9 +46,9 @@ func _ready() -> void:
 	GameBridge.game_won.connect(_on_game_won)
 
 	pause_menu.resume_requested.connect(_on_pause_resume)
-	pause_menu.restart_requested.connect(_on_retry_or_restart)
+	pause_menu.restart_requested.connect(_on_full_restart)
 	pause_menu.main_menu_requested.connect(_on_go_main_menu)
-	game_over_screen.retry_requested.connect(_on_retry_or_restart)
+	game_over_screen.retry_requested.connect(_on_retry_current_stage)
 	game_over_screen.main_menu_requested.connect(_on_go_main_menu)
 
 	_setup_backdrops()
@@ -92,7 +92,16 @@ func _on_pause_resume() -> void:
 	get_tree().paused = false
 
 
-func _on_retry_or_restart() -> void:
+## Retry setelah game over: ulang stage saat ini saja, bukan dari awal.
+func _on_retry_current_stage() -> void:
+	_cancel_switch_tween()
+	get_tree().paused = false
+	GameBridge.reset_current_stage()
+	Game.go_to(Game.SCENE_GAME)
+
+
+## Restart penuh dari pause menu: kembali ke stage 1.
+func _on_full_restart() -> void:
 	_cancel_switch_tween()
 	get_tree().paused = false
 	GameBridge.reset_state()
