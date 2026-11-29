@@ -22,6 +22,7 @@ var _hover_time: float = 0.0
 var _is_dead: bool = false
 
 func _ready() -> void:
+	add_to_group("enemies")
 	_origin_x = global_position.x
 	_origin_y = global_position.y
 	direction = 1.0 if direction >= 0.0 else -1.0
@@ -33,6 +34,7 @@ func _on_died() -> void:
 	if _is_dead:
 		return
 	_is_dead = true
+	remove_from_group("enemies")
 	if randf() <= drop_chance and get_parent() != null:
 		var item: PowerUpScript = POWER_UP_SCENE.instantiate() as PowerUpScript
 		item.random_type = true

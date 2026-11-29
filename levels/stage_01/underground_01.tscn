@@ -430,9 +430,9 @@ offset_top = 185.0
 offset_right = 1230.0
 offset_bottom = 245.0
 script = ExtResource("7_hint")
-hint_text = "NICE SHOT! CLEAR ENEMIES
-& REACH THE EXIT GATE ->"
+hint_text = "NICE SHOT! DEFEAT ALL ENEMIES
+TO UNLOCK THE EXIT PORTAL ->"
 tutorial_id = "luna_exit"
 active_screen = 1
-auto_hide_seconds = 8.0
+auto_hide_seconds = 10.0
 start_hidden = true

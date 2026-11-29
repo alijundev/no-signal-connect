@@ -16,6 +16,7 @@ const PowerUpScript = preload("res://mechanics/power_up/power_up.gd")
 var _is_dead: bool = false
 
 func _ready() -> void:
+	add_to_group("enemies")
 	direction = 1.0 if direction >= 0.0 else -1.0
 	wall_check.target_position.x = absf(wall_check.target_position.x) * direction
 	health_comp.died.connect(_on_died)
@@ -25,6 +26,7 @@ func _on_died() -> void:
 	if _is_dead:
 		return
 	_is_dead = true
+	remove_from_group("enemies")
 	if randf() <= drop_chance and get_parent() != null:
 		var item: PowerUpScript = POWER_UP_SCENE.instantiate() as PowerUpScript
 		item.random_type = true
