@@ -3,13 +3,11 @@ extends Control
 ## Urutan intro: judul "diketik" -> subtitle -> tombol muncul satu-satu.
 
 const VIDEO_PATH := "res://assets/video/menu_bg.ogv"
-const BUTTON_SIZE := Vector2(256, 32)   # lebar x tinggi tombol (font tetap 16)
+const BUTTON_SIZE := Vector2(250, 30)   # lebar x tinggi tombol (font tetap 16)
 const BUTTON_SPACING := 8               # jarak antar tombol
 const LEFT_MARGIN := 40.0               # jarak konten dari tepi kiri
 const CONTENT_WIDTH := 340.0            # lebar kolom kiri
 const TITLE_HEIGHT := 92.0              # tinggi area judul (dua baris)
-const DIM_STRENGTH := 0.2               # peredam gelap seluruh video (0 - 1)
-const SHADE_STRENGTH := 0.7             # bayangan gelap di sisi kiri (0 - 1)
 
 @onready var content: VBoxContainer = $Content
 @onready var menu: VBoxContainer = $Content/Menu
@@ -66,28 +64,6 @@ func _build_video_background() -> void:
 	else:
 		push_warning("Video menu tidak ditemukan: " + VIDEO_PATH)
 
-	# Peredam gelap seluruh layar
-	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, DIM_STRENGTH)
-	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layers.append(dim)
-
-	# Bayangan gradasi di sisi kiri supaya judul dan tombol terbaca
-	var grad := Gradient.new()
-	grad.set_color(0, Color(0, 0, 0, SHADE_STRENGTH))
-	grad.set_color(1, Color(0, 0, 0, 0.0))
-	var grad_tex := GradientTexture2D.new()
-	grad_tex.gradient = grad
-	grad_tex.fill_from = Vector2(0, 0)
-	grad_tex.fill_to = Vector2(1, 0)
-	grad_tex.width = 256
-	grad_tex.height = 8
-	var shade := TextureRect.new()
-	shade.texture = grad_tex
-	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	shade.stretch_mode = TextureRect.STRETCH_SCALE
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layers.append(shade)
 
 	# Taruh di paling belakang (di bawah Content dan Footer)
 	for i in layers.size():
