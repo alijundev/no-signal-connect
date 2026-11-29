@@ -190,7 +190,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
-      ITCH_GAME: ${{ vars.ITCH_GAME || 'no-signal-connect' }}
+      ITCH_GAME: ${{ vars.ITCH_GAME || 'yuudy24/no-signal-connect' }}
     steps:
       - name: Download All Built Artifacts
         uses: actions/download-artifact@v4
@@ -210,12 +210,17 @@ jobs:
         env:
           VERSION: ${{ needs.resolve-version.outputs.version }}
         run: |
+          if [[ "$ITCH_GAME" != */* ]]; then
+            echo "::error::ITCH_GAME ('$ITCH_GAME') harus berformat '<owner-username>/<game-slug>' (sesuai URL https://<owner-username>.itch.io/<game-slug>)."
+            exit 1
+          fi
+
           # Unzip portables for butler channel push
           mkdir -p push/windows push/linux push/web
 
-          unzip -q release_assets/NoSignalConnect-${VERSION}-Windows-Portable.zip -d push/windows || true
-          tar -xzf release_assets/no-signal-connect-${VERSION}-linux-portable.tar.gz -C push/linux || true
-          unzip -q release_assets/NoSignalConnect-${VERSION}-Web.zip -d push/web || true
+          unzip -q release_assets/NoSignalConnect-${VERSION}-Windows-Portable.zip -d push/windows
+          tar -xzf release_assets/no-signal-connect-${VERSION}-linux-portable.tar.gz -C push/linux
+          unzip -q release_assets/NoSignalConnect-${VERSION}-Web.zip -d push/web
 
           butler push push/windows "${ITCH_GAME}:windows" --userversion "$VERSION"
           butler push push/linux  "${ITCH_GAME}:linux"   --userversion "$VERSION"
