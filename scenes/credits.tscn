@@ -17,6 +17,10 @@ script = ExtResource("1_cr")
 [node name="Background" parent="." unique_id=58019998 instance=ExtResource("2_bg")]
 layout_mode = 0
 anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="Content" type="VBoxContainer" parent="." unique_id=966463043]
 layout_mode = 1
@@ -48,9 +52,10 @@ horizontal_alignment = 1
 [node name="BodyTeam" type="Label" parent="Content" unique_id=403165416]
 layout_mode = 2
 theme_type_variation = &"BodyLabel"
-text = "[NAMA ANGGOTA 1] - GAME DESIGN & PROGRAMMING
-[NAMA ANGGOTA 2] - ART & ANIMATION
-[NAMA ANGGOTA 3] - LEVEL DESIGN & AUDIO"
+text = "GAME PROGRAMMER: FIKAR, ALIJUN
+GAME DESIGNER & PM: YUDI
+2D/3D ARTIST: EKY, NAY
+NARRATIVE & SOUND DESIGNER: EKY, NAY"
 horizontal_alignment = 1
 
 [node name="Gap2" type="Control" parent="Content" unique_id=968151383]
@@ -70,7 +75,7 @@ theme_type_variation = &"BodyLabel"
 text = "VFX SPRITES (LIGHTNING & WARP): [CANTUMKAN SUMBER / LISENSI]
 TILESET & CHARACTER SPRITES: [BUATAN TIM / CANTUMKAN SUMBER]
 BGM & GAMEPLAY SFX: [CANTUMKAN SUMBER / LISENSI]
-MEME CHEST SFX (CIHUY / CAT LAUGH): MYINSTANTS [PASTIKAN LISENSI]"
+MEME CHEST SFX (CIHUY / CAT LAUGH): MYINSTANTS"
 horizontal_alignment = 1
 
 [node name="Gap3" type="Control" parent="Content" unique_id=1884588752]
