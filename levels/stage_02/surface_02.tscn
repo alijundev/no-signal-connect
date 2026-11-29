@@ -1878,6 +1878,8 @@ position = Vector2(0, 787)
 shape = SubResource("RectangleShape2D_ppysk")
 
 [node name="DeadZone" type="Area2D" parent="." unique_id=404062603]
+collision_layer = 16
+collision_mask = 2
 script = ExtResource("10_i6vr6")
 damage = 999999.0
 metadata/_custom_type_script = "uid://e6cpnmi4uwp8"

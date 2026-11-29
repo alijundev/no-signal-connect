@@ -473,6 +473,8 @@ shield_weight = 100.0
 damage_boost_weight = 100.0
 
 [node name="DeadZone" type="Area2D" parent="." unique_id=249788892]
+collision_layer = 16
+collision_mask = 2
 script = ExtResource("7_qf0cr")
 damage = 99999.0
 metadata/_custom_type_script = "uid://e6cpnmi4uwp8"
