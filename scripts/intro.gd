@@ -92,7 +92,7 @@ func _run() -> void:
 	await get_tree().create_timer(0.4).timeout
 
 	# 2. Dialog sebelum mendekati menara
-	await dialog.say("Luna", "How was work today, Big bro?")
+	await dialog.say("Luna", "How was work today, Brother?")
 	await dialog.say("Allen", "Nothing special, really. They had me fix a few damaged server cables.")
 	await dialog.say("Luna", "I see. Speaking of that, why isn't my laptop picking up any signal at all?")
 	await dialog.say("Allen", "Probably just a technical glitch.")
@@ -128,7 +128,8 @@ func _run() -> void:
 
 	# 5. Dialog setelah jatuh
 	await dialog.say("Allen", "!!!")
-	await dialog.say("Allen", "Luna, are you okay? Use your Neurosync to stay connected with me. I'll figure out a way to get your signal back and help you out.")
+	await dialog.say("Allen", "Luna, are you okay? Use your Neurosync to stay connected with me.")
+	await dialog.say("Allen", "I'll figure out a way to get your signal back and help you out.")
 	await dialog.say("Luna", "Ouch... Alright. Something feels off down here too.")
 	dialog.close()
 	await get_tree().create_timer(0.4).timeout
