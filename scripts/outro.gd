@@ -56,13 +56,13 @@ func _run() -> void:
 	if _skipping or not is_inside_tree():
 		return
 
-	# 2. Allen melihat celah & mengambil kabel tua di dekatnya
+	# 2. Allen melihat celah & menenangkan Luna
 	await dialog.say("Allen", "I see an opening. Hold on!")
 	dialog.close()
 	if _skipping or not is_inside_tree():
 		return
 
-	await _grab_and_pull_luna()
+	await _show_rescue_interlude()
 	if _skipping or not is_inside_tree():
 		return
 
@@ -83,70 +83,78 @@ func _run() -> void:
 	if not _skipping:
 		_finish_outro()
 
-func _grab_and_pull_luna() -> void:
-	# Allen berjalan ke gulungan kabel tua di tepi kiri lubang (masih di jalan solid x < 192)
-	var grab_x: float = 172.0
-	_play(allen, "walk", 1)
-	var t_grab: Tween = create_tween()
-	t_grab.tween_property(allen, "global_position:x", grab_x, 0.45)
-	await t_grab.finished
-	_play(allen, "idle", 1)
+func _show_rescue_interlude() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 50
+	add_child(layer)
 
+	var bg := ColorRect.new()
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.color = Color(0.0, 0.0, 0.0, 1.0)
+	bg.modulate.a = 0.0
+	layer.add_child(bg)
+
+	var margin := MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 96)
+	margin.add_theme_constant_override("margin_right", 96)
+	margin.add_theme_constant_override("margin_top", 48)
+	margin.add_theme_constant_override("margin_bottom", 48)
+	margin.modulate.a = 0.0
+	layer.add_child(margin)
+
+	var label := Label.new()
+	label.text = "Allen spotted a rope nearby and tossed it down into the crevice where Luna was, and Luna used it to climb back up to him."
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	label.add_theme_color_override("font_color", Color(0.95, 0.95, 0.95, 1.0))
+	label.add_theme_constant_override("line_spacing", 8)
+	var font: Font = Game.RetroTheme.load_font()
+	if font != null:
+		label.add_theme_font_override("font", font)
+		label.add_theme_font_size_override("font_size", 14)
+	margin.add_child(label)
+
+	# Fade ke layar hitam
+	var t_in: Tween = create_tween()
+	t_in.tween_property(bg, "modulate:a", 1.0, 0.4)
+	await t_in.finished
+	if _skipping or not is_inside_tree():
+		layer.queue_free()
+		return
+
+	# Pindahkan Luna ke atas bersama Allen di balik layar hitam
 	if cable_coil != null:
 		cable_coil.visible = false
-
-	# Turunkan kabel ke dalam lubang menuju Luna
-	if cable_line != null:
-		var start_pt: Vector2 = Vector2(grab_x + 16.0, 354.0)
-		var end_pt: Vector2 = Vector2(luna.global_position.x, luna.global_position.y - 14.0)
-		cable_line.points = PackedVector2Array([start_pt, start_pt])
-		cable_line.visible = true
-
-		var t_drop: Tween = create_tween()
-		t_drop.tween_method(
-			func(pos: Vector2) -> void:
-				cable_line.set_point_position(1, pos),
-			start_pt,
-			end_pt,
-			0.45
-		)
-		await t_drop.finished
-
-	await get_tree().create_timer(0.2).timeout
-
-	# Tarik Luna naik lurus ke atas mulut lubang
-	_play(luna, "jump", -1)
-	var lift_y: float = 302.0
-	var t_pull: Tween = create_tween().set_parallel(true)
-	t_pull.tween_property(luna, "global_position:y", lift_y, climb_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	if cable_line != null:
-		t_pull.tween_method(
-			func(y_val: float) -> void:
-				cable_line.set_point_position(1, Vector2(luna.global_position.x, y_val - 14.0)),
-			luna.global_position.y,
-			lift_y,
-			climb_time
-		)
-	await t_pull.finished
-
-	# Ayunkan Luna mendarat di jalan solid sebelah kiri sementara Allen mundur sedikit
-	var t_land: Tween = create_tween().set_parallel(true)
-	t_land.tween_property(luna, "global_position", Vector2(174.0, 338.0), 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	_play(allen, "walk", 1)
-	t_land.tween_property(allen, "global_position:x", 116.0, 0.45)
-	if cable_line != null:
-		t_land.tween_method(
-			func(pos: Vector2) -> void:
-				cable_line.set_point_position(0, Vector2(allen.global_position.x + 16.0, 354.0))
-				cable_line.set_point_position(1, pos),
-			Vector2(luna.global_position.x, lift_y - 14.0),
-			Vector2(174.0, 338.0),
-			0.45
-		)
-	await t_land.finished
-
 	if cable_line != null:
 		cable_line.visible = false
+	allen.global_position = Vector2(116.0, 341.0)
+	luna.global_position = Vector2(174.0, 338.0)
+	_play(allen, "idle", 1)
+	_play(luna, "idle", -1)
+
+	# Tampilkan teks narasi
+	var t_text_in: Tween = create_tween()
+	t_text_in.tween_property(margin, "modulate:a", 1.0, 0.35)
+	await t_text_in.finished
+	if _skipping or not is_inside_tree():
+		layer.queue_free()
+		return
+
+	await get_tree().create_timer(4.0).timeout
+	if _skipping or not is_inside_tree():
+		layer.queue_free()
+		return
+
+	# Fade keluar kembali ke adegan dengan Luna sudah di atas bersama Allen
+	var t_out: Tween = create_tween().set_parallel(true)
+	t_out.tween_property(margin, "modulate:a", 0.0, 0.35)
+	t_out.tween_property(bg, "modulate:a", 0.0, 0.5)
+	await t_out.finished
+	layer.queue_free()
 
 func _jump_and_walk_home() -> void:
 	# Luna melompati lubang lebih dulu, disusul Allen di belakangnya
