@@ -3,7 +3,7 @@ extends BasePlayer
 
 const LIGHTNING_SCENE: PackedScene = preload("res://mechanics/lightning_bolt/lightning_bolt.tscn")
 const LightningBoltScript = preload("res://mechanics/lightning_bolt/lightning_bolt.gd")
-const TYPING_TIME_SCALE: float = 0.18
+const TYPING_TIME_SCALE: float = 0.08
 
 @onready var laptop_terminal: CanvasLayer = $LaptopTerminal
 
