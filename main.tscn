@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://bt8dpaipvybtf"]
 
-[ext_resource type="PackedScene" uid="uid://cw0o6tit76upc" path="res://levels/stage_01/surface_01.tscn" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://c2q4b1ombel3v" path="res://main.gd" id="1_1bvp3"]
-[ext_resource type="PackedScene" uid="uid://by4ynhokan4gd" path="res://levels/stage_01/underground_01.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://b1u3jgb6s6p8g" path="res://ui/hud_dual_screen.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" path="res://ui/screens/pause_menu.tscn" id="4_pause"]
 [ext_resource type="PackedScene" path="res://ui/screens/game_over_screen.tscn" id="5_gameover"]
@@ -33,8 +31,6 @@ handle_input_locally = false
 size = Vector2i(1280, 720)
 render_target_update_mode = 4
 
-[node name="Surface01" parent="TopContainer/TopViewport" unique_id=903088818 instance=ExtResource("1_0xm2m")]
-
 [node name="BottomContainer" type="SubViewportContainer" parent="." unique_id=1053912842]
 visible = false
 layout_mode = 1
@@ -50,9 +46,6 @@ stretch = true
 handle_input_locally = false
 size = Vector2i(1280, 720)
 render_target_update_mode = 0
-
-[node name="Underground01" parent="BottomContainer/BottomViewport" unique_id=1259181041 instance=ExtResource("2_h2yge")]
-texture_filter = 1
 
 [node name="PauseMenu" parent="." unique_id=1645107018 instance=ExtResource("4_pause")]
 

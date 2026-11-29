@@ -6,7 +6,7 @@ var surface_levels: Array[String] = [
 ]
 var underground_levels: Array[String] = [
 	"res://levels/stage_01/underground_01.tscn",
-	"res://levels/stage_02/underground_02.tscn"
+	"res://levels/stage_02/underground_02.tscn",
 ]
 
 # Musik per stage (urutan sama dengan daftar level). Kalau stage lebih banyak
@@ -19,8 +19,8 @@ const LUNA_MUSIC: Array[String] = [
 ]
 const WorldBackdropScript = preload("res://scripts/ui/world_backdrop.gd")
 
-const ALLEN_VOLUME_DB := 4.0   # musik stage Allen (makin mendekati 0 makin keras)
-const LUNA_VOLUME_DB := -10.0 # musik stage Luna
+const ALLEN_VOLUME_DB := -2.0 # hindari di atas 0 dB agar tidak clipping
+const LUNA_VOLUME_DB := -10.0
 
 @onready var top_container: SubViewportContainer = $TopContainer
 @onready var bottom_container: SubViewportContainer = $BottomContainer
@@ -31,12 +31,15 @@ const LUNA_VOLUME_DB := -10.0 # musik stage Luna
 
 var fade_rect: ColorRect
 var is_switching: bool = false
-var _top_backdrop: WorldBackdropScript
-var _bottom_backdrop: WorldBackdropScript
+var _switch_tween: Tween
+var _top_backdrop: WorldBackdrop
+var _bottom_backdrop: WorldBackdrop
+
 
 func _ready() -> void:
 	get_tree().paused = false
 	GameBridge.is_game_over = false
+
 	GameBridge.stage_changed.connect(_load_stage)
 	GameBridge.signal_state_changed.connect(_on_signal_state_changed)
 	GameBridge.game_over.connect(_on_game_over)
@@ -50,7 +53,20 @@ func _ready() -> void:
 
 	_setup_backdrops()
 	_create_fade_rect()
-	_show_top_screen()
+	_load_stage(GameBridge.current_stage)
+
+
+func _exit_tree() -> void:
+	_cancel_switch_tween()
+	if GameBridge.stage_changed.is_connected(_load_stage):
+		GameBridge.stage_changed.disconnect(_load_stage)
+	if GameBridge.signal_state_changed.is_connected(_on_signal_state_changed):
+		GameBridge.signal_state_changed.disconnect(_on_signal_state_changed)
+	if GameBridge.game_over.is_connected(_on_game_over):
+		GameBridge.game_over.disconnect(_on_game_over)
+	if GameBridge.game_won.is_connected(_on_game_won):
+		GameBridge.game_won.disconnect(_on_game_won)
+
 
 func _setup_backdrops() -> void:
 	_top_backdrop = WorldBackdropScript.new()
@@ -63,6 +79,7 @@ func _setup_backdrops() -> void:
 	bottom_viewport.add_child(_bottom_backdrop)
 	bottom_viewport.move_child(_bottom_backdrop, 0)
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not is_switching and not game_over_screen.visible and not pause_menu.visible:
 		get_tree().paused = true
@@ -70,26 +87,34 @@ func _unhandled_input(event: InputEvent) -> void:
 		Game.play_sfx("select")
 		get_viewport().set_input_as_handled()
 
+
 func _on_pause_resume() -> void:
 	get_tree().paused = false
 
+
 func _on_retry_or_restart() -> void:
+	_cancel_switch_tween()
 	get_tree().paused = false
 	GameBridge.reset_state()
 	Game.go_to(Game.SCENE_GAME)
 
+
 func _on_go_main_menu() -> void:
+	_cancel_switch_tween()
 	get_tree().paused = false
 	GameBridge.reset_state()
 	Game.go_to(Game.SCENE_MAIN_MENU)
 
+
 func _on_game_over() -> void:
+	_cancel_switch_tween()
 	if pause_menu.visible:
 		pause_menu.close_pause()
 	Game.stop_music(0.5)
 	Game.play_sfx("game_over")
 	get_tree().paused = true
 	game_over_screen.show_screen()
+
 
 # ------------------------
 # TRANSISI (kotak hitam dibuat lewat kode)
@@ -106,6 +131,16 @@ func _create_fade_rect() -> void:
 	fade_rect.modulate.a = 0.0
 	layer.add_child(fade_rect)
 
+
+func _cancel_switch_tween() -> void:
+	if _switch_tween != null and _switch_tween.is_valid():
+		_switch_tween.kill()
+	_switch_tween = null
+	is_switching = false
+	if fade_rect != null:
+		fade_rect.modulate.a = 0.0
+
+
 # ------------------------
 # MUSIK
 # ------------------------
@@ -115,9 +150,12 @@ func _play_stage_music(list: Array[String], volume_db: float) -> void:
 	var path := list[mini(GameBridge.current_stage, list.size() - 1)]
 	Game.play_music(path, volume_db)
 
+
 func _on_game_won() -> void:
+	_cancel_switch_tween()
 	Game.stop_music(1.2)
 	Game.go_to(Game.SCENE_OUTRO)
+
 
 # ------------------------
 # TAMPILAN LAYAR
@@ -126,10 +164,11 @@ func _show_top_screen() -> void:
 	top_container.visible = true
 	bottom_container.visible = false
 	_set_level_active(top_viewport, true)
-	_set_level_active(bottom_viewport, false)   # Luna dibekukan sampai giliran dia
+	_set_level_active(bottom_viewport, false) # Luna dibekukan sampai giliran dia
 	GameBridge.active_screen = GameBridge.Screen.TOP
 	GameBridge.screen_switched.emit(GameBridge.active_screen)
-	_play_stage_music(ALLEN_MUSIC, ALLEN_VOLUME_DB)   # musik stage Allen         # musik stage Allen
+	_play_stage_music(ALLEN_MUSIC, ALLEN_VOLUME_DB)
+
 
 func _show_bottom_screen() -> void:
 	top_container.visible = false
@@ -138,13 +177,15 @@ func _show_bottom_screen() -> void:
 	_set_level_active(top_viewport, false)
 	GameBridge.active_screen = GameBridge.Screen.BOTTOM
 	GameBridge.screen_switched.emit(GameBridge.active_screen)
-	_play_stage_music(LUNA_MUSIC, LUNA_VOLUME_DB)     # musik stage Luna            # musik stage Luna
+	_play_stage_music(LUNA_MUSIC, LUNA_VOLUME_DB)
+
 
 func _set_level_active(viewport: SubViewport, active: bool) -> void:
 	for child: Node in viewport.get_children():
-		if child is WorldBackdropScript:
+		if child == _top_backdrop or child == _bottom_backdrop:
 			continue
 		child.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+
 
 # ------------------------
 # STAGE
@@ -154,15 +195,23 @@ func _load_stage(index: int) -> void:
 		push_warning("Indeks stage tidak valid: %d" % index)
 		return
 
-	is_switching = false
+	var packed_top := load(surface_levels[index]) as PackedScene
+	var packed_bottom := load(underground_levels[index]) as PackedScene
+	if packed_top == null or packed_bottom == null:
+		push_error("Gagal memuat scene stage %d" % index)
+		return
+
+	_cancel_switch_tween()
 	_clear_viewport(top_viewport)
 	_clear_viewport(bottom_viewport)
 
 	if _top_backdrop != null:
-		_top_backdrop.set_kind(WorldBackdropScript.Kind.SURFACE_DAY if index == 0 else WorldBackdropScript.Kind.SURFACE_DUSK)
+		_top_backdrop.set_kind(
+			WorldBackdropScript.Kind.SURFACE_DAY if index == 0 else WorldBackdropScript.Kind.SURFACE_DUSK
+		)
 
-	var new_top_scene: Node2D = (load(surface_levels[index]) as PackedScene).instantiate() as Node2D
-	var new_bottom_scene: Node2D = (load(underground_levels[index]) as PackedScene).instantiate() as Node2D
+	var new_top_scene := packed_top.instantiate()
+	var new_bottom_scene := packed_bottom.instantiate()
 
 	top_viewport.add_child(new_top_scene)
 	bottom_viewport.add_child(new_bottom_scene)
@@ -170,31 +219,37 @@ func _load_stage(index: int) -> void:
 	# Stage baru selalu dimulai dari layar Allen (musik Allen ikut dimulai)
 	_show_top_screen()
 
+
 func _clear_viewport(viewport: SubViewport) -> void:
 	for child: Node in viewport.get_children():
-		if child is WorldBackdropScript:
+		if child == _top_backdrop or child == _bottom_backdrop:
 			continue
 		viewport.remove_child(child)
 		child.queue_free()
+
 
 # ------------------------
 # PINDAH KE LUNA
 # ------------------------
 func _on_signal_state_changed(is_active: bool) -> void:
 	# completed_stage() juga memancarkan sinyal ini dengan nilai false
-	if is_active:
+	if is_active and not GameBridge.is_game_over:
 		switch_to_underground()
 
+
 func switch_to_underground() -> void:
-	if is_switching:
+	if is_switching or GameBridge.is_game_over:
 		return
 	is_switching = true
 
-	Game.stop_music(0.8)   # musik Allen memudar bersamaan dengan layar menghitam
+	# Bekukan layar Allen segera agar pemain tidak mati saat layar sedang menghitam
+	_set_level_active(top_viewport, false)
+	Game.stop_music(0.8)
 
-	var tween := create_tween()
-	tween.tween_property(fade_rect, "modulate:a", 1.0, 0.8)   # layar jadi hitam
-	tween.tween_callback(_show_bottom_screen)                 # tukar layar (musik Luna mulai)
-	tween.tween_interval(0.6)                                 # jeda layar kosong
-	tween.tween_property(fade_rect, "modulate:a", 0.0, 0.8)   # layar terang lagi
-	tween.tween_callback(func(): is_switching = false)
+	_switch_tween = create_tween()
+	_switch_tween.tween_property(fade_rect, "modulate:a", 1.0, 0.8)
+	_switch_tween.tween_callback(_show_bottom_screen)
+	_switch_tween.tween_interval(0.6)
+	_switch_tween.tween_property(fade_rect, "modulate:a", 0.0, 0.8)
+	_switch_tween.tween_callback(func(): is_switching = false)
+	
