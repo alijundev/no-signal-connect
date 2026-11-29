@@ -190,7 +190,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
-      ITCH_GAME: ${{ vars.ITCH_GAME || 'alijundev/no-signal-connect' }}
+      ITCH_GAME: ${{ vars.ITCH_GAME || 'no-signal-connect' }}
     steps:
       - name: Download All Built Artifacts
         uses: actions/download-artifact@v4
