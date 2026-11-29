@@ -15,10 +15,10 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="No Signal, Connect!"
-config/version="1.0.2"
+config/version="1.0.3"
 run/main_scene="uid://dwst8uskii18v"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://c4ft4d276r81v"
 
 [autoload]
 
