@@ -62,7 +62,6 @@ animations = [{
 collision_layer = 4
 script = ExtResource("1_h47th")
 move_speed = 95.0
-face_right_by_default = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1942723784]
 shape = SubResource("RectangleShape2D_bsltl")
